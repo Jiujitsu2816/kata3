@@ -15,9 +15,9 @@ import java.time.Duration;
 import java.util.List;
 
 public class main {
-    record Todo(int id, int userid, String todo, boolean completed);
-    record TodoPage(List<Todo> todos);
-    record Sumary(List<String> titles, int total);
+    record Todo(int id, int userid, String todo, boolean completed){}
+    record TodoPage(List<Todo> todos){}
+    record Sumary(List<String> titles, int total){}
 
 
     public static void main() throws IOException, InterruptedException {
@@ -32,4 +32,4 @@ public class main {
 
         }
     }
-}
+
