@@ -1,6 +1,8 @@
 package katas.sofware.ulpgc;
 
+import java.net.URI;
 import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.List;
@@ -13,7 +15,7 @@ public class main {
 
     public static void main() {
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-        HttpResponse response = HttpResponse.BodyHandlers
+        HttpRequest request = HttpRequest.newBuilder(URI.create("")).build()
         }
     }
 }
