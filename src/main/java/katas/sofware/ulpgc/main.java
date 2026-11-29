@@ -1,5 +1,7 @@
 package katas.sofware.ulpgc;
 
+import com.google.gson.Gson;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -19,7 +21,7 @@ public class main {
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://dummyjson.com/todos?limit=0")).timeout(Duration.ofSeconds(5)).build();
         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
 
-        List<Todo> todos =
+        List<Todo> todos = new Gson().fromJson(body,)
         List<String> message =
         }
     }
