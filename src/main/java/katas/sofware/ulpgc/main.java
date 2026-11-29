@@ -5,7 +5,7 @@ import katas.sofware.ulpgc.client.exceptions.InvalidResponseExeption;
 import katas.sofware.ulpgc.client.exceptions.UnavalibleExeption;
 import katas.sofware.ulpgc.model.All;
 import katas.sofware.ulpgc.model.CompletedSummary;
-import katas.sofware.ulpgc.out.FileWriter;
+import katas.sofware.ulpgc.output.FileWriter;
 import katas.sofware.ulpgc.transform.CompletedFilter;
 
 import java.io.IOException;
