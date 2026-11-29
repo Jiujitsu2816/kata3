@@ -22,7 +22,7 @@ public class main {
         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
 
         List<Todo> todos = new Gson().fromJson(body,)
-        List<String> message =
+        List<String> titles =
         }
     }
 }
