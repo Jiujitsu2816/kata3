@@ -24,7 +24,7 @@ public class main {
 
         List<Todo> todos = new Gson().fromJson(body, TodoPage.class).todos();
         List<String> titles = todos.stream().filter(Todo::completed).map(Todo::todo).toList();
-        String json = new GsonBuilder().setPrettyPrinting().toString(Sumary(titles, ));
+        String json = new GsonBuilder().setPrettyPrinting().create().toJson(new Sumary(titles, titles.size()));
         }
     }
 }
