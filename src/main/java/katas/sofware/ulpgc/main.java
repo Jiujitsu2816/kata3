@@ -1,14 +1,15 @@
 package katas.sofware.ulpgc;
 
+import java.net.http.HttpClient;
 import java.util.List;
 
 public class main {
     record Todo(int id, int userid, String todo, boolean completed);
-    record TodoPage();
+    record TodoPage(List<Todo> todos);
     record Sumary(List<String>, int total);
 
 
     public static void main() {
-
+        HttpClient
     }
 }
