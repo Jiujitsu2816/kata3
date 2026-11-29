@@ -30,6 +30,8 @@ public class main {
         String json = new GsonBuilder().setPrettyPrinting().create().toJson(new Sumary(titles, titles.size()));
         Files.writeString(Path.of("Gsonout.json"), json, StandardCharsets.UTF_8);
 
+        
+
         }
     }
 
