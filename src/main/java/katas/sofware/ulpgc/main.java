@@ -1,5 +1,6 @@
 package katas.sofware.ulpgc;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -13,10 +14,12 @@ public class main {
     record Sumary(List<String>, int total);
 
 
-    public static void main() {
+    public static void main() throws IOException, InterruptedException {
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://dummyjson.com/todos?limit=0")).timeout(Duration.ofSeconds(5)).build();
-        String body = client.send(request,)
+        String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
+
+
         }
     }
 }
