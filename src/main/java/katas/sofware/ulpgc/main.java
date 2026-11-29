@@ -1,6 +1,7 @@
 package katas.sofware.ulpgc;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 
 import java.io.IOException;
 import java.net.URI;
@@ -23,6 +24,7 @@ public class main {
 
         List<Todo> todos = new Gson().fromJson(body, TodoPage.class).todos();
         List<String> titles = todos.stream().filter(Todo::completed).map(Todo::todo).toList();
+        String json = new GsonBuilder().setPrettyPrinting().toString(Sumary(titles, ));
         }
     }
 }
