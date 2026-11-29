@@ -21,8 +21,8 @@ public class main {
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://dummyjson.com/todos?limit=0")).timeout(Duration.ofSeconds(5)).build();
         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
 
-        List<Todo> todos = new Gson().fromJson(body, TodoPage.class).todos;
-        List<String> titles = todos.stream()
+        List<Todo> todos = new Gson().fromJson(body, TodoPage.class).todos();
+        List<String> titles = todos.stream().filter(Todo::completed).map(Todo::todo).toList();
         }
     }
 }
