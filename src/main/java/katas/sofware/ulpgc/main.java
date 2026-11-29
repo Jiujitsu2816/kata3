@@ -15,7 +15,8 @@ public class main {
 
     public static void main() {
         HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
-        HttpRequest request = HttpRequest.newBuilder(URI.create("")).build()
+        HttpRequest request = HttpRequest.newBuilder(URI.create("https://dummyjson.com/todos?limit=0")).timeout(Duration.ofSeconds(5)).build();
+
         }
     }
 }
