@@ -10,6 +10,7 @@ public class main {
 
 
     public static void main() {
-        HttpClient
+        HttpClient client = new HttpClient(). {
+        }
     }
 }
