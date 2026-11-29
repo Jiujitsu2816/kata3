@@ -21,17 +21,14 @@ public class main {
     private static final int DEFAULT_TIMEOUT_SECONDS = 5;
 
     public static void main(String[] args) {
-        // 1. Configuración: argumentos opcionales con valores por defecto
         URI url = URI.create(args.length > 0 ? args[0] : DEFAULT_URL);
         Path output = Path.of(args.length > 1 ? args[1] : DEFAULT_OUTPUT);
         Duration timeout = Duration.ofSeconds(args.length > 2 ? Integer.parseInt(args[2]) : DEFAULT_TIMEOUT_SECONDS);
 
-        // 2. Composición: se crean las piezas
         AllClient client = new AllClient(url, timeout);
         CompletedFilter filter = new CompletedFilter();
         FileWriter writer = new FileWriter();
 
-        // 3. Flujo: consultar → transformar → guardar
         try {
             List<All> todos = client.fetchTodos();
             CompletedSummary summary = filter.apply(todos);
