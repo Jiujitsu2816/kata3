@@ -19,7 +19,8 @@ public class main {
         HttpRequest request = HttpRequest.newBuilder(URI.create("https://dummyjson.com/todos?limit=0")).timeout(Duration.ofSeconds(5)).build();
         String body = client.send(request, HttpResponse.BodyHandlers.ofString()).body();
 
-
+        List<Todo> todos =
+        List<String> message =
         }
     }
 }
