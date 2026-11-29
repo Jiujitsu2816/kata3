@@ -10,7 +10,7 @@ public class main {
 
 
     public static void main() {
-        HttpClient client = new HttpClient(). {
+        HttpClient client = HttpClient.newHttpClient().connectTimeout()
         }
     }
 }
