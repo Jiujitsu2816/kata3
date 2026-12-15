@@ -124,7 +124,6 @@ Process finished with exit code 1
 | 1 | `first`, etiqueta `rep1` | Versión por capas con errores controlados (integrada en `master`) |
 | 2 | etiqueta `rep2` (antiguo `master`) | Una sola clase contra dummyjson, sin control de errores |
 | 3 | `try3`, etiqueta `rep3` | Repetición de la 2 con la misma estructura |
-| 4 | `rep4` | Cuarto argumento opcional `userId` para filtrar las tareas de un usuario |
 
 ## Vídeo
 

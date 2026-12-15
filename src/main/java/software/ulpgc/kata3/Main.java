@@ -25,7 +25,12 @@ public class Main {
         Duration timeout;
         try {
             url = URI.create(args.length > 0 ? args[0] : DEFAULT_URL);
-            timeout = Duration.ofSeconds(args.length > 2 ? Integer.parseInt(args[2]) : DEFAULT_TIMEOUT_SECONDS);
+            if (url.getScheme() == null || !url.getScheme().matches("https?"))
+                throw new IllegalArgumentException("La URL debe empezar por http:// o https://");
+            int segundos = args.length > 2 ? Integer.parseInt(args[2]) : DEFAULT_TIMEOUT_SECONDS;
+            if (segundos <= 0)
+                throw new IllegalArgumentException("Los segundos deben ser mayores que 0");
+            timeout = Duration.ofSeconds(segundos);
         } catch (IllegalArgumentException e) {
             System.err.println("[ARGUMENTOS] Uso: [url] [fichero de salida] [segundos]. " + e.getMessage());
             System.exit(5);
