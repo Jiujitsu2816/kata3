@@ -1,13 +1,12 @@
-package katas.sofware.ulpgc.client.exceptions;
+package software.ulpgc.kata3.client.exceptions;
 
 import java.net.URI;
-import java.security.Provider;
 
 public class HttpStatusException extends ServiceException {
     private final int statusCode;
-    public HttpStatusException(int statusCode, URI uri) {
 
-        super("El servicio respondio con HTTP " + statusCode + " en " + uri, null);
+    public HttpStatusException(int statusCode, URI uri) {
+        super("El servicio respondió con HTTP " + statusCode + " en " + uri, null);
         this.statusCode = statusCode;
     }
 
