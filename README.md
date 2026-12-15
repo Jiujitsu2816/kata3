@@ -1,8 +1,4 @@
-[README.md](https://github.com/user-attachments/files/36345842/README.md)
 # Kata 3 – Consumo de un servicio web y serialización JSON
-
-<!-- Antes de subir este README: sustituye todo lo marcado con TODO y borra estos comentarios.
-     Este README describe la versión de la rama `first`, que debe integrarse en `master`. -->
 
 **Rama final evaluable:** `master`
 
@@ -17,9 +13,10 @@ Servicio usado: `https://jsonplaceholder.typicode.com/todos` (lista pública de 
 
 | Herramienta | Versión |
 |---|---|
-| JDK | **25 o superior** |
-| Maven | 3.9 o superior |
+| JDK | **25 o superior** (`maven.compiler.release` = 25) |
+| Maven | 3.9 o superior (o el Maven integrado de IntelliJ) |
 | Gson | 2.11.0 (la descarga Maven) |
+| JUnit | 5.11.4 (solo para los tests) |
 
 ## Compilar y ejecutar
 
@@ -32,6 +29,8 @@ Argumentos opcionales, en este orden: URL, fichero de salida y tiempo de espera 
 ```bash
 mvn compile exec:java -Dexec.args="https://jsonplaceholder.typicode.com/todos output/completed_todos.json 5"
 ```
+
+En PowerShell, el parámetro va entero entre comillas: `"-Dexec.args=…"`.
 
 Valores por defecto: la URL de jsonplaceholder, `output/completed_todos.json` y 5 segundos.
 
@@ -69,9 +68,11 @@ src/main/java/software/ulpgc/kata3/
 ├── model/CompletedSummary.java       Campos de salida (titles, total)
 ├── transform/CompletedFilter.java    Transformación pura: tareas → resumen (no sabe de HTTP ni ficheros)
 └── output/JsonSummaryWriter.java     Serializa el resumen con Gson en UTF-8
-```
 
-<!-- TODO: ajusta los nombres si no aplicas los renombrados propuestos (All → Todo, etc.). -->
+src/test/java/software/ulpgc/kata3/
+├── client/TodoClientTest.java        Cliente contra un servidor HTTP local
+└── transform/CompletedFilterTest.java
+```
 
 ## Errores controlados
 
@@ -79,34 +80,59 @@ El estado HTTP se comprueba **antes** de deserializar. Cada tipo de error tiene 
 
 | Caso | Mensaje | Código de salida |
 |---|---|---|
-| Estado HTTP distinto de 2xx | `[ERROR HTTP] El servicio respondio con HTTP 500 en …` | 1 |
+| Estado HTTP distinto de 2xx | `[ERROR HTTP] El servicio respondió con HTTP 404 en …` | 1 |
 | Conexión rechazada | `[ERROR DE CONEXIÓN/TIMEOUT] No se pudo conectar con …` | 2 |
 | Tiempo agotado | `[ERROR DE CONEXIÓN/TIMEOUT] Tiempo de espera agotado (2 s) en …` | 2 |
 | JSON inválido | `[JSON INVÁLIDO] La respuesta no es un JSON válido: …` | 3 |
-| No se puede escribir el fichero | `[ERROR AL ESCRIBIR] …` | 4 |
+| No se puede escribir el fichero | `[ERROR AL ESCRIBIR] No se pudo guardar …` | 4 |
+| Segundos no numéricos | `[ARGUMENTOS] Uso: [url] [fichero de salida] [segundos]. …` | 5 |
 
 ## Verificación
 
-- `CompletedFilterTest`: con la entrada de ejemplo produce `{"titles":["The Island"],"total":1}`.
+- `CompletedFilterTest`: con la entrada de ejemplo produce `{"titles":["The Island"],"total":1}`;
+  con una lista vacía, `{"titles":[],"total":0}`.
 - `TodoClientTest`: levanta un servidor HTTP local (`com.sun.net.httpserver.HttpServer`) que devuelve
-  200, 500, un JSON roto y una respuesta lenta, y comprueba cada excepción.
-- Prueba de conexión rechazada con un puerto cerrado.
+  200, 500, un JSON roto y una respuesta lenta, y comprueba cada excepción. También comprueba que
+  `userId` se lee bien y que un puerto cerrado da `ServiceUnavailableException`.
 
-<!-- TODO: pega la salida de mvn test y de una ejecución real. -->
+Salida de `mvn test`:
+
+```text
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0 -- in software.ulpgc.kata3.client.TodoClientTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0 -- in software.ulpgc.kata3.transform.CompletedFilterTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+```
+
+Ejecución real:
+
+```text
+Recibidas 200 tareas, 90 completadas. Resultado en ...\kata3\output\completed_todos.json
+```
+
+Error controlado (argumentos `https://jsonplaceholder.typicode.com/noexiste x.json 5`):
+
+```text
+[ERROR HTTP] El servicio respondió con HTTP 404 en https://jsonplaceholder.typicode.com/noexiste
+Process finished with exit code 1
+```
 
 ## Repeticiones
 
 | Repetición | Rama / etiqueta | Variación |
 |---|---|---|
-| 1 | `first` | Versión completa con capas y errores |
-| 2 | `try 2` / `final` (master antiguo) | <!-- TODO: versión en una sola clase con dummyjson --> |
-| 3 | `try3` | <!-- TODO --> |
-| 4 | <!-- TODO --> | <!-- TODO --> |
+| 1 | `first`, etiqueta `rep1` | Versión por capas con errores controlados (integrada en `master`) |
+| 2 | etiqueta `rep2` (antiguo `master`) | Una sola clase contra dummyjson, sin control de errores |
+| 3 | `try3`, etiqueta `rep3` | Repetición de la 2 con la misma estructura |
+| 4 | `rep4` | Cuarto argumento opcional `userId` para filtrar las tareas de un usuario |
 
 ## Vídeo
 
-[Vídeo explicativo](TODO) <!-- máximo 7 minutos -->
+[Vídeo explicativo](PON_AQUI_EL_ENLACE) (máximo 7 minutos)
 
 ## Uso de IA
 
-<!-- TODO: describe con honestidad cómo usaste la IA. -->
+Usé Claude para revisar la kata frente a la rúbrica. Me señaló que `master` tenía la versión de una
+sola clase, el error de `userid`/`userId`, las erratas en los nombres, el charset implícito y las
+dependencias de JUnit mal puestas en el `pom.xml`, y me propuso los tests con un servidor HTTP local.
+Revisé cada cambio, lo apliqué yo en IntelliJ y lo comprobé con `mvn test` y ejecutando el programa.
